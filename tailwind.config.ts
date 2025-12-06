@@ -7,9 +7,15 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: {
+        DEFAULT: "24px",
+        sm: "24px",
+      },
       screens: {
-        "2xl": "1400px",
+        "2xl": "1120px",
+      },
+      maxWidth: {
+        DEFAULT: "1120px",
       },
     },
     extend: {

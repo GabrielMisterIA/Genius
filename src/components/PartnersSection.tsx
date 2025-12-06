@@ -1,67 +1,75 @@
-import hecLogo from "@/assets/school-logos/hec.svg";
-import essecLogo from "@/assets/school-logos/essec.svg";
-import escpLogo from "@/assets/school-logos/ieseg.png";
-import emlyonLogo from "@/assets/school-logos/emlyon.svg";
-import edhecLogo from "@/assets/school-logos/edhec.svg";
-import skemaLogo from "@/assets/school-logos/skema.svg";
-import neomaLogo from "@/assets/school-logos/neoma.svg";
+import { Button } from "@/components/ui/button";
+import ecolesImage from "@/assets/school-logos/écoles.png";
 
 const PartnersSection = () => {
-  const partners = [
-    { name: "HEC Paris", logo: hecLogo },
-    { name: "ESSEC Business School", logo: essecLogo },
-    { name: "IESEG", logo: escpLogo },
-    { name: "EM Lyon", logo: emlyonLogo },
-    { name: "EDHEC Business School", logo: edhecLogo },
-    { name: "SKEMA Business School", logo: skemaLogo },
-    { name: "NEOMA Business School", logo: neomaLogo },
-  ];
-
   return (
-    <section className="py-16 border-t border-border">
+    <section className="relative" style={{
+      paddingTop: '40px',
+      paddingBottom: '80px',
+      backgroundColor: '#F5F7FB'
+    }}>
       <div className="container mx-auto px-6">
-        <h3 className="text-center text-sm font-semibold text-muted-foreground mb-12 uppercase tracking-wider">
-          Ecoles partenaires
-        </h3>
+        {/* Titre */}
+        <h2 className="text-center mb-4" style={{
+          fontSize: '30px',
+          fontWeight: 600,
+          color: '#111827',
+          marginBottom: '16px'
+        }}>
+          Nos écoles partenaires
+        </h2>
         
-        {/* Scrolling Partners */}
-        <div className="relative overflow-hidden">
-          <div className="flex gap-12 animate-scroll">
-            {[...partners, ...partners].map((partner, index) => (
-              <div 
-                key={index}
-                className="flex-shrink-0 flex items-center justify-center min-w-[160px] h-20 px-6 bg-card/50 rounded-lg border border-border hover:border-primary transition-all duration-300 hover:shadow-lg hover:scale-105"
-              >
-                <img 
-                  src={partner.logo} 
-                  alt={partner.name}
-                  className="max-w-full max-h-full object-contain filter hover:brightness-110 transition-all duration-300"
-                  title={partner.name}
-                />
-              </div>
-            ))}
+        {/* Sous-texte */}
+        <p className="text-center mb-12" style={{
+          fontSize: '16px',
+          color: '#4B5563',
+          marginBottom: '48px'
+        }}>
+          Présente dans les plus grandes écoles de commerce, d'ingénieurs et de design en France.
+        </p>
+        
+        {/* Image unique avec toutes les écoles */}
+        <div className="mb-12 flex justify-center" style={{ marginBottom: '48px' }}>
+          <div 
+            className="bg-white rounded-2xl flex items-center justify-center border"
+            style={{
+              borderRadius: '16px',
+              border: '1px solid #E5E7EB',
+              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.03)',
+              padding: '32px',
+              maxWidth: '100%'
+            }}
+          >
+            <img 
+              src={ecolesImage} 
+              alt="Nos écoles partenaires"
+              className="w-full h-auto object-contain"
+              style={{
+                maxWidth: '100%',
+                height: 'auto'
+              }}
+            />
           </div>
         </div>
+
+        {/* CTA final */}
+        <div className="text-center">
+          <p className="mb-4" style={{
+            fontSize: '16px',
+            color: '#4B5563',
+            marginBottom: '16px'
+          }}>
+            Vous souhaitez devenir école partenaire ?
+          </p>
+          <Button 
+            variant="outline" 
+            asChild
+            className="border-[#0F3BAA] text-[#0F3BAA] hover:bg-[#0F3BAA] hover:text-white"
+          >
+            <a href="/nous-contacter">Nous contacter</a>
+          </Button>
+        </div>
       </div>
-      
-      <style>{`
-        @keyframes scroll {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-        
-        .animate-scroll {
-          animation: scroll 30s linear infinite;
-        }
-        
-        .animate-scroll:hover {
-          animation-play-state: paused;
-        }
-      `}</style>
     </section>
   );
 };

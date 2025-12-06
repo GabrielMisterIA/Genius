@@ -1,57 +1,99 @@
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import heroImage from "@/assets/1730134298960.jpg";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen pt-32 pb-20 overflow-hidden">
-      {/* Gradient Background Effects */}
-      <div className="absolute inset-0 bg-[var(--gradient-hero)] opacity-50"></div>
-      <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[150px]"></div>
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[150px]"></div>
+    <section className="relative overflow-hidden" style={{ 
+      minHeight: '600px', 
+      paddingTop: '152px', 
+      paddingBottom: '80px',
+      background: 'linear-gradient(135deg, #022A75 0%, #0C4ECF 100%)'
+    }}>
+      {/* Gradient radial effect */}
+      <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-blue-900/20" style={{
+        background: 'radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%)'
+      }}></div>
       
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div className="space-y-8">
-            <Badge className="bg-secondary/90 text-secondary-foreground border-0 px-6 py-2 text-sm font-bold rounded-full">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          {/* Left Content - 55-60% */}
+          <div className="space-y-6" style={{ maxWidth: '600px' }}>
+            {/* Badge pill */}
+            <div className="inline-block px-5 py-2 rounded-full bg-white/90 text-[#0F3BAA] text-xs font-semibold tracking-wide" style={{ 
+              fontSize: '12px',
+              letterSpacing: '0.5px'
+            }}>
               GENIUS GLOBAL
-            </Badge>
+            </div>
             
-            <h1 className="text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight">
-              La fédération{" "}
-              <span className="relative inline-block">
-                <span className="relative z-10 text-foreground">phare</span>
-                <span className="absolute inset-0 bg-accent rounded-lg -rotate-1"></span>
-              </span>{" "}
-              des étudiants entrepreneurs
+            {/* Title */}
+            <h1 className="text-white font-bold leading-tight" style={{ 
+              fontSize: '44px',
+              fontWeight: 700,
+              maxWidth: '550px'
+            }}>
+              La fédération leader des étudiants entrepreneurs
             </h1>
             
-            <p className="text-xl text-primary font-semibold max-w-lg">
+            {/* Subtitle */}
+            <p className="text-white/85 leading-relaxed" style={{ 
+              fontSize: '17px',
+              lineHeight: 1.6
+            }}>
               Depuis 10 ans, nous mettons en relation les étudiants entrepreneurs avec des acteurs de l'écosystème français
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 items-start">
-              <Button variant="default" size="lg" asChild>
-                <a href="/nos-antennes">DÉCOUVRIR NOS ANTENNES</a>
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+              <Button 
+                variant="default" 
+                size="lg" 
+                asChild
+                className="bg-white text-[#0F3BAA] hover:bg-white/90 rounded-full px-6 py-3 font-semibold"
+                style={{ 
+                  borderRadius: '9999px',
+                  paddingTop: '14px',
+                  paddingBottom: '14px',
+                  paddingLeft: '24px',
+                  paddingRight: '24px'
+                }}
+              >
+                <a href="/nos-antennes">Découvrir nos antennes</a>
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg" 
+                asChild
+                className="border-white/40 text-white hover:bg-white/10 rounded-full px-6 py-3 font-semibold"
+                style={{ 
+                  borderRadius: '9999px',
+                  paddingTop: '14px',
+                  paddingBottom: '14px',
+                  paddingLeft: '24px',
+                  paddingRight: '24px'
+                }}
+              >
+                <a href="/nous-contacter">Nous contacter</a>
               </Button>
             </div>
           </div>
 
-          {/* Right Card - Floating */}
-          <div className="relative lg:block hidden animate-float">
-            <div className="bg-gradient-to-b from-primary to-primary/80 rounded-3xl p-1 shadow-[var(--shadow-glow)]">
-              <div className="bg-card rounded-3xl overflow-hidden">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-gradient-to-b from-primary/30 to-transparent z-10"></div>
-                  <img 
-                    src={heroImage} 
-                    alt="Formation RH" 
-                    className="w-full h-[500px] object-cover"
-                  />
-                  
-                </div>
-              </div>
+          {/* Right Image - 40-45% */}
+          <div className="relative lg:block hidden">
+            <div 
+              className="rounded-3xl overflow-hidden"
+              style={{
+                borderRadius: '24px',
+                boxShadow: '0 20px 50px rgba(0,0,0,0.25)',
+                maxHeight: '450px'
+              }}
+            >
+              <img 
+                src={heroImage} 
+                alt="Équipe Genius Global" 
+                className="w-full h-full object-cover"
+                style={{ maxHeight: '450px' }}
+              />
             </div>
           </div>
         </div>
